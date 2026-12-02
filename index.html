@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#a60053">
+  <title>Plano de Metas 2025–2028 | Santo André</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #252323;
+      --muted: #716b6d;
+      --line: #e7e1e3;
+      --paper: #f7f5f4;
+      --surface: #ffffff;
+      --berry: #a60053;
+      --berry-dark: #78003d;
+      --berry-pale: #f7eaf1;
+      --green: #287c68;
+      --green-pale: #e9f4f0;
+      --gold: #d3a329;
+      --gold-pale: #faf3dc;
+      --coral: #c85c4e;
+      --coral-pale: #faece9;
+      --stone: #a5a0a1;
+      --radius: 8px;
+      --shadow: 0 2px 12px rgba(47, 30, 38, .045);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "DM Sans", "Segoe UI", sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+    button, select { font: inherit; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #d88bb3; outline-offset: 2px; }
+
+    .topline { height: 5px; background: var(--berry); }
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 78px;
+      padding: 12px clamp(20px, 4vw, 58px);
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+    .brand img { width: 43px; height: 50px; object-fit: contain; }
+    .brand-copy { display: grid; gap: 2px; }
+    .brand-copy strong { font-family: Manrope, sans-serif; font-size: 14px; letter-spacing: 0; }
+    .brand-copy span { color: var(--muted); font-size: 12px; }
+    .primary-tabs {
+      display: flex; gap: 5px; margin: 0 0 20px; overflow-x: auto;
+      border-bottom: 1px solid var(--line); scrollbar-width: thin;
+    }
+    .primary-tab {
+      flex: 0 0 auto; padding: 11px 13px 10px; border: 0; border-bottom: 3px solid transparent;
+      background: transparent; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .primary-tab[aria-selected="true"] { border-bottom-color: var(--berry); color: var(--berry); }
+    .tab-panel[hidden] { display: none !important; }
+    .axis-page-heading { display: flex; justify-content: space-between; align-items: end; gap: 18px; margin: 4px 0 18px; }
+    .axis-page-heading h2 { margin: 0 0 4px; font: 700 19px/1.3 Manrope, sans-serif; }
+    .axis-page-heading p { margin: 0; color: var(--muted); font-size: 12px; }
+    .axis-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .axis-summary-item { padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+    .axis-summary-item span { display: block; color: var(--muted); font-size: 10px; }
+    .axis-summary-item strong { display: block; margin-top: 3px; font: 700 19px/1.25 Manrope, sans-serif; }
+    .pillar-gauge-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .pillar-gauge-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); animation: rise-in .35s both; }
+    .pillar-gauge-head { display: flex; align-items: start; justify-content: space-between; gap: 8px; min-height: 34px; }
+    .pillar-gauge-name { font: 700 11px/1.35 Manrope, sans-serif; }
+    .pillar-gauge-count { color: var(--muted); font-size: 10px; white-space: nowrap; }
+    .pillar-donut-row { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; margin: 8px 0 10px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .pillar-mini-donut { display: block; width: min(100%, 280px); height: auto; }
+    .pillar-mini-track { fill: none; stroke: #f1edef; stroke-width: 12; }
+    .pillar-mini-segment { fill: none; stroke-width: 12; transform: rotate(-90deg); transform-origin: 50px 50px; }
+    .pillar-mini-total { fill: var(--ink); font: 800 16px Manrope, sans-serif; text-anchor: middle; }
+    .pillar-mini-caption { fill: var(--muted); font: 500 7px "DM Sans", sans-serif; text-anchor: middle; }
+    .pillar-donut-legend { display: none; }
+    .pillar-donut-callout { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px 8px; color: var(--muted); font-size: 8px; }
+    .pillar-donut-callout span { padding-left: 5px; border-left: 2px solid var(--status-color); }
+    .pillar-year-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 5px; }
+    .pillar-year-item { min-width: 0; text-align: center; }
+    .pillar-year-label { display: block; color: var(--muted); font-size: 9px; font-weight: 700; }
+    .project-table { width: 100%; border-collapse: collapse; }
+    .project-table th, .project-table td { padding: 10px 9px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); vertical-align: middle; }
+    .project-table th { position: sticky; top: 0; z-index: 1; background: #faf8f8; color: var(--muted); font-size: 10px; font-weight: 700; text-align: center; }
+    .project-table td { font-size: 11px; }
+    .project-table td.num { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .project-table th:last-child, .project-table td:last-child { border-right: 0; }
+    .project-table tr:last-child td { border-bottom: 0; }
+    .project-table tbody tr:nth-child(even) { background: #fbf9fa; }
+    .attainment-dot { display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; background: var(--attainment-color); vertical-align: 1px; }
+    .table-scroll { overflow: auto; max-height: 67vh; border: 1px solid var(--line); border-radius: 6px; }
+    .detail-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin: 14px 0; }
+    .detail-actions input, .detail-actions select { min-height: 38px; border: 1px solid var(--line); border-radius: 6px; background: white; padding: 0 10px; color: var(--ink); }
+    .detail-actions input { flex: 1 1 220px; }
+    .detail-button, .back-button { min-height: 34px; padding: 0 10px; border: 1px solid #e6cad8; border-radius: 5px; background: var(--berry-pale); color: var(--berry-dark); font-size: 10px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .back-button { min-height: 38px; padding: 0 13px; font-size: 11px; }
+    .project-table th { white-space: nowrap; }
+    .project-table td.project-name { min-width: 220px; max-width: 360px; }
+    .project-table td.project-status { white-space: nowrap; }
+    .table-count { color: var(--muted); font-size: 11px; }
+    .empty-state { padding: 25px; color: var(--muted); text-align: center; }
+    main { max-width: 1500px; margin: 0 auto; padding: 30px clamp(18px, 4vw, 58px) 42px; }
+    .page-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 24px;
+      margin-bottom: 22px;
+    }
+    .eyebrow { margin: 0 0 7px; color: var(--berry); font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin-bottom: 6px; font: 800 29px/1.15 Manrope, sans-serif; letter-spacing: 0; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .kpi {
+      position: relative; overflow: hidden; min-height: 95px; padding: 16px 18px;
+      border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow);
+    }
+    .kpi::before { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; background: var(--kpi-color, var(--berry)); content: ""; }
+    .kpi-label { display: block; margin-bottom: 6px; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .kpi-value { font: 800 26px/1 Manrope, sans-serif; letter-spacing: 0; }
+    .kpi-note { margin-left: 7px; color: var(--muted); font-size: 11px; }
+
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; margin: 0 0 12px; }
+    .section-heading h2 { margin: 0; font: 700 16px/1.25 Manrope, sans-serif; letter-spacing: 0; }
+    .section-heading p { margin: 0; color: var(--muted); font-size: 11px; text-align: right; }
+    .gauge-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 22px; }
+    .gauge-card {
+      min-width: 0; padding: 16px 16px 13px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: var(--surface); box-shadow: var(--shadow); animation: rise-in .45s both;
+    }
+    .gauge-card:nth-child(2) { animation-delay: .04s; }
+    .gauge-card:nth-child(3) { animation-delay: .08s; }
+    .gauge-card:nth-child(4) { animation-delay: .12s; }
+    .gauge-head { display: flex; align-items: start; justify-content: space-between; gap: 8px; }
+    .gauge-year { font: 700 13px/1.3 Manrope, sans-serif; }
+    .gauge-chip { padding: 4px 7px; border-radius: 4px; background: var(--berry-pale); color: var(--berry); font-size: 10px; font-weight: 700; white-space: nowrap; }
+    .gauge-svg { display: block; width: 100%; max-height: 138px; margin: 4px auto -4px; overflow: visible; }
+    .gauge-track { fill: none; stroke: #eee9eb; stroke-width: 13; }
+    .gauge-band { fill: none; stroke-width: 13; stroke-linecap: butt; }
+    .gauge-needle { stroke: #242323; stroke-width: 2; stroke-linecap: round; }
+    .gauge-hub { fill: #242323; }
+    .gauge-center { fill: var(--ink); font: 800 25px Manrope, sans-serif; text-anchor: middle; }
+    .gauge-unit { fill: var(--muted); font: 500 10px "DM Sans", sans-serif; text-anchor: middle; }
+    .gauge-svg-small { width: 100%; max-height: 96px; margin: 0 auto -5px; }
+    .gauge-svg-small .gauge-center { font-size: 19px; }
+    .gauge-svg-small .gauge-unit { font-size: 8px; }
+
+    .donut-panel { margin-bottom: 20px; }
+    .donut-layout { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 4px; }
+    .donut-layout .donut { width: min(100%, 460px); margin: 0 auto; }
+    #axis-donut .donut { width: min(100%, 340px); }
+    .donut-layout .donut-track { stroke: #e7eef4; stroke-width: 24; }
+    .donut-layout .donut-segment { stroke-width: 24; }
+    .donut-leader { fill: none; stroke: #486f8d; stroke-width: 1.15; }
+    .donut-arc-label { fill: #173c58; font: 600 11px "DM Sans", sans-serif; }
+    .donut-arc-label tspan:last-child { fill: #526c7f; font-size: 10px; font-weight: 500; }
+    .pillar-mini-donut .donut-leader { stroke-width: .8; }
+    .pillar-mini-arc-label { fill: #173c58; font: 600 8px "DM Sans", sans-serif; }
+    .pillar-mini-arc-label tspan:last-child { fill: #526c7f; font-size: 7px; font-weight: 500; }
+    .donut-layout .donut-total { font-size: 30px; }
+    .donut-layout .donut-caption { font-size: 11px; }
+    .donut-callouts { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: 10px; }
+    .donut-callouts span { padding-left: 6px; border-left: 3px solid var(--status-color); }
+    .lower-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    .panel { min-width: 0; padding: 19px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+    .panel-title { display: flex; justify-content: space-between; align-items: start; gap: 14px; margin-bottom: 16px; }
+    .panel-title h2 { margin: 0 0 4px; font: 700 15px/1.3 Manrope, sans-serif; }
+    .panel-title p { margin: 0; color: var(--muted); font-size: 11px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 13px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot); }
+    .status-layout { display: grid; grid-template-columns: minmax(130px, .9fr) minmax(150px, 1.1fr); align-items: center; gap: 8px; }
+    .donut { width: min(100%, 210px); margin: 0 auto; }
+    .donut-track { fill: none; stroke: #f1edef; stroke-width: 23; }
+    .donut-segment { fill: none; stroke-width: 23; transition: stroke-dasharray .45s ease, stroke-dashoffset .45s ease; }
+    .pillar-mini-donut .donut-segment { stroke-width: 12; }
+    .donut-total { fill: var(--ink); font: 800 25px Manrope, sans-serif; text-anchor: middle; }
+    .donut-caption { fill: var(--muted); font: 500 10px "DM Sans", sans-serif; text-anchor: middle; }
+    .status-list { display: grid; gap: 11px; }
+    .status-line { display: grid; grid-template-columns: 9px 1fr auto; align-items: center; gap: 8px; color: var(--muted); font-size: 11px; }
+    .status-line strong { color: var(--ink); font-size: 12px; font-variant-numeric: tabular-nums; }
+    .status-swatch { width: 8px; height: 8px; border-radius: 2px; background: var(--status-color); }
+    .method-note { display: flex; gap: 9px; align-items: start; margin-top: 14px; padding: 11px 12px; border-left: 3px solid var(--gold); background: #fcf8ec; color: #665c44; font-size: 10px; }
+    .method-note svg { flex: 0 0 14px; width: 14px; height: 14px; margin-top: 1px; }
+    footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 20px; color: var(--muted); font-size: 10px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @keyframes rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 900px) {
+      main { padding-top: 23px; }
+      .gauge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .status-layout { grid-template-columns: minmax(120px, .8fr) minmax(160px, 1.2fr); }
+      .axis-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pillar-gauge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .masthead { min-height: 68px; padding: 10px 16px; }
+      .brand img { width: 34px; height: 42px; }
+      .brand { gap: 10px; }
+      .brand-copy strong { font-size: 12px; }
+      .brand-copy span { font-size: 10px; }
+      main { padding: 23px 14px 28px; }
+      .page-heading { align-items: start; flex-direction: column; gap: 15px; margin-bottom: 17px; }
+      h1 { font-size: 25px; }
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 19px; }
+      .kpi { min-height: 83px; padding: 13px 14px; }
+      .kpi-value { font-size: 23px; }
+      .kpi-note { display: block; margin: 5px 0 0; }
+      .section-heading { align-items: start; flex-direction: column; gap: 4px; }
+      .section-heading p { text-align: left; }
+      .gauge-grid { gap: 8px; }
+      .gauge-card { padding: 12px 10px 11px; }
+      .gauge-year { font-size: 12px; }
+      .gauge-chip { padding: 3px 5px; font-size: 9px; }
+      .gauge-svg { max-height: 118px; }
+      .gauge-center { font-size: 22px; }
+      .gauge-meta { font-size: 10px; }
+      .panel { padding: 16px 13px; }
+      .donut-layout { grid-template-columns: 1fr; gap: 3px; }
+      .donut-layout .donut { width: min(100%, 360px); }
+      #axis-donut .donut { width: min(100%, 260px); }
+      .pillar-mini-donut { width: min(100%, 280px); }
+      .status-layout { grid-template-columns: 1fr; }
+      .donut { width: 170px; }
+      .status-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .primary-tabs { margin-right: -14px; }
+      .primary-tab { padding-right: 10px; padding-left: 10px; font-size: 11px; }
+      .axis-page-heading { align-items: start; flex-direction: column; }
+      .pillar-gauge-grid { grid-template-columns: 1fr; gap: 9px; }
+      .pillar-year-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .pillar-gauge-card { padding: 11px; }
+      .project-table th, .project-table td { padding: 8px 7px; }
+      footer { flex-direction: column; gap: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="masthead">
+    <div class="brand">
+      <img src="https://web.santoandre.sp.gov.br/img/brasao.svg" alt="Brasão da Prefeitura de Santo André" onerror="this.hidden=true">
+      <div class="brand-copy">
+        <strong>Prefeitura de Santo André</strong>
+        <span>Planejamento e gestão pública</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-heading" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Acompanhamento estratégico</p>
+        <h1 id="page-title">Plano de Metas 2025–2028</h1>
+        <p class="subtitle">Visão geral das metas e entregas de Santo André</p>
+      </div>
+    </section>
+
+    <nav class="primary-tabs" role="tablist" aria-label="Páginas do Plano de Metas">
+      <button class="primary-tab" type="button" role="tab" data-view="overview" aria-selected="true">Visão geral</button>
+      <button class="primary-tab" type="button" role="tab" data-axis="DESENVOLVIMENTO ECONÔMICO" aria-selected="false">Desenvolvimento Econômico</button>
+      <button class="primary-tab" type="button" role="tab" data-axis="DESENVOLVIMENTO HUMANO E SOCIAL" aria-selected="false">Desenvolvimento Humano e Social</button>
+      <button class="primary-tab" type="button" role="tab" data-axis="DESENVOLVIMENTO URBANO E AMBIENTAL" aria-selected="false">Desenvolvimento Urbano e Ambiental</button>
+      <button class="primary-tab" type="button" role="tab" data-axis="GESTÃO E INOVAÇÃO" aria-selected="false">Gestão e Inovação</button>
+    </nav>
+
+    <div class="tab-panel" id="overview-view">
+    <section class="kpis" aria-label="Indicadores gerais">
+      <article class="kpi" style="--kpi-color: var(--berry)"><span class="kpi-label">Projetos no recorte</span><strong class="kpi-value" id="kpi-total">681</strong><span class="kpi-note">sem avaliação cancelada</span></article>
+      <article class="kpi" style="--kpi-color: var(--gold)"><span class="kpi-label">Em execução</span><strong class="kpi-value" id="kpi-running">389</strong><span class="kpi-note" id="kpi-running-share">57,1% do recorte</span></article>
+      <article class="kpi" style="--kpi-color: var(--green)"><span class="kpi-label">Concluídos</span><strong class="kpi-value" id="kpi-completed">90</strong><span class="kpi-note" id="kpi-completed-share">13,2% do recorte</span></article>
+      <article class="kpi" style="--kpi-color: var(--coral)"><span class="kpi-label">Não iniciados</span><strong class="kpi-value" id="kpi-not-started">201</strong><span class="kpi-note" id="kpi-not-started-share">29,5% do recorte</span></article>
+    </section>
+
+    <section class="panel donut-panel" aria-labelledby="overview-donut-title">
+      <div class="panel-title"><div><h2 id="overview-donut-title">Avaliação das entregas</h2><p>Situação dos projetos no recorte geral</p></div></div>
+      <div class="donut-layout" id="overview-donut"></div>
+      <div class="method-note">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M10 9v5M10 6.2h.01"/></svg>
+        <span>Os velocímetros mostram o percentual realizado. Valores de 2027 e 2028 ainda aparecem como 0% realizado na base consultada.</span>
+      </div>
+    </section>
+
+    <section aria-labelledby="gauge-title">
+      <div class="section-heading">
+        <h2 id="gauge-title">Realização por ano</h2>
+        <p>Média do percentual realizado em relação à meta média do ano</p>
+      </div>
+      <div class="gauge-grid" id="gauge-grid" aria-live="polite"></div>
+    </section>
+
+    </div>
+
+    <section class="tab-panel" id="axis-view" hidden></section>
+    <section class="tab-panel" id="detail-view" hidden></section>
+
+    <footer>
+      <span>Fonte: Base de dados BI Plano de Metas · Avaliação de dezembro de 2025</span>
+    </footer>
+  </main>
+
+  <script>
+    const dashboardData = {
+      "Todos": {
+        total: 681,
+        status: { "Em execução": 389, "Concluído": 90, "Não iniciado": 201, "Sem avaliação": 1 },
+        years: [
+          { year: 2025, actual: 12.93, target: 24.85 },
+          { year: 2026, actual: 23.51, target: 55.02 },
+          { year: 2027, actual: 0, target: 80.42 },
+          { year: 2028, actual: 0, target: 100 }
+        ]
+      },
+      "DESENVOLVIMENTO ECONÔMICO": {
+        total: 87,
+        status: { "Em execução": 56, "Concluído": 9, "Não iniciado": 22, "Sem avaliação": 0 },
+        years: [
+          { year: 2025, actual: 16.92, target: 28.54 },
+          { year: 2026, actual: 24.33, target: 60.64 },
+          { year: 2027, actual: 0, target: 84.34 },
+          { year: 2028, actual: 0, target: 100 }
+        ]
+      },
+      "DESENVOLVIMENTO HUMANO E SOCIAL": {
+        total: 199,
+        status: { "Em execução": 67, "Concluído": 60, "Não iniciado": 72, "Sem avaliação": 0 },
+        years: [
+          { year: 2025, actual: 13.77, target: 22.83 },
+          { year: 2026, actual: 24.58, target: 50.76 },
+          { year: 2027, actual: 0, target: 76.46 },
+          { year: 2028, actual: 0, target: 100 }
+        ]
+      },
+      "DESENVOLVIMENTO URBANO E AMBIENTAL": {
+        total: 327,
+        status: { "Em execução": 228, "Concluído": 15, "Não iniciado": 84, "Sem avaliação": 0 },
+        years: [
+          { year: 2025, actual: 11.11, target: 24.13 },
+          { year: 2026, actual: 22.61, target: 55.10 },
+          { year: 2027, actual: 0, target: 81.27 },
+          { year: 2028, actual: 0, target: 100 }
+        ]
+      },
+      "GESTÃO E INOVAÇÃO": {
+        total: 67,
+        status: { "Em execução": 38, "Concluído": 6, "Não iniciado": 23, "Sem avaliação": 0 },
+        years: [
+          { year: 2025, actual: 13.73, target: 29.13 },
+          { year: 2026, actual: 23.68, target: 60.00 },
+          { year: 2027, actual: 0, target: 82.93 },
+          { year: 2028, actual: 0, target: 100 }
+        ]
+      }
+    };
+
+    const statusColors = {
+      "Em execução": "#1733b1",
+      "Concluído": "#2f83e8",
+      "Não iniciado": "#91ccf5",
+      "Sem avaliação": "#c7d7e5"
+    };
+    const fmt = new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const countFmt = new Intl.NumberFormat("pt-BR");
+    function gaugeVisualMarkup(item, small = false) {
+      const actual = item.actual == null ? null : Math.max(0, Math.min(100, item.actual));
+      const angle = -90 + (actual || 0) * 1.8;
+      const value = actual == null ? "—" : `${fmt.format(actual)}%`;
+      const label = actual == null ? "sem valor" : `${fmt.format(actual)} por cento realizado`;
+      return `<svg class="gauge-svg${small ? " gauge-svg-small" : ""}" viewBox="0 0 240 145" role="img" aria-label="${item.year}: ${label}">
+        <path class="gauge-track" d="M30 120 A90 90 0 0 1 210 120" pathLength="282.74"></path>
+        <path class="gauge-band" d="M30 120 A90 90 0 0 1 210 120" pathLength="282.74" stroke="#c85c4e" stroke-dasharray="84.822 197.918" stroke-dashoffset="0"></path>
+        <path class="gauge-band" d="M30 120 A90 90 0 0 1 210 120" pathLength="282.74" stroke="#d3a329" stroke-dasharray="113.096 169.644" stroke-dashoffset="-84.822"></path>
+        <path class="gauge-band" d="M30 120 A90 90 0 0 1 210 120" pathLength="282.74" stroke="#287c68" stroke-dasharray="84.822 197.918" stroke-dashoffset="-197.918"></path>
+        <line class="gauge-needle" x1="120" y1="120" x2="120" y2="54" transform="rotate(${angle} 120 120)"></line>
+        <circle class="gauge-hub" cx="120" cy="120" r="4"></circle>
+        <text class="gauge-center" x="120" y="101">${value}</text>
+        <text class="gauge-unit" x="120" y="119">realizado</text>
+      </svg>`;
+    }
+
+    function gaugeMarkup(item, index) {
+      const titleId = `gauge-title-${index}`;
+      return `<article class="gauge-card" aria-labelledby="${titleId}">
+        <div class="gauge-head"><strong class="gauge-year" id="${titleId}">Ano ${index + 1} · ${item.year}</strong></div>
+        ${gaugeVisualMarkup(item)}
+      </article>`;
+    }
+
+    function renderGauges(data) {
+      document.getElementById("gauge-grid").innerHTML = data.years.map(gaugeMarkup).join("");
+    }
+
+    function renderKpis(data) {
+      const included = data.total;
+      const counts = data.status;
+      const displayedTotal = counts["Em execução"] + counts["Concluído"] + counts["Não iniciado"] + (counts["Sem avaliação"] || 0);
+      document.getElementById("kpi-total").textContent = countFmt.format(included);
+      document.getElementById("kpi-running").textContent = countFmt.format(counts["Em execução"]);
+      document.getElementById("kpi-completed").textContent = countFmt.format(counts["Concluído"]);
+      document.getElementById("kpi-not-started").textContent = countFmt.format(counts["Não iniciado"]);
+      document.getElementById("kpi-running-share").textContent = `${fmt.format(counts["Em execução"] / displayedTotal * 100)}% do recorte`;
+      document.getElementById("kpi-completed-share").textContent = `${fmt.format(counts["Concluído"] / displayedTotal * 100)}% do recorte`;
+      document.getElementById("kpi-not-started-share").textContent = `${fmt.format(counts["Não iniciado"] / displayedTotal * 100)}% do recorte`;
+    }
+
+    function renderStatus(data, targetId = "overview-donut", small = false) {
+      const visibleStatuses = ["Em execução", "Concluído", "Não iniciado", "Sem avaliação"];
+      const values = visibleStatuses.map(name => ({ name, count: data.status[name] || 0, color: statusColors[name] }));
+      const total = values.reduce((sum, item) => sum + item.count, 0);
+      const compact = small || targetId === "axis-donut";
+      const width = small ? 320 : compact ? 420 : 520;
+      const height = small ? 190 : compact ? 250 : 320;
+      const centerX = width / 2;
+      const centerY = height / 2;
+      const radius = small ? 47 : compact ? 70 : 100;
+      const circumference = 2 * Math.PI * radius;
+      let offset = 0;
+      let startAngle = -Math.PI / 2;
+      const segments = [];
+      const labels = [];
+      const labelPositions = { left: [], right: [] };
+      values.filter(item => item.count > 0).forEach(item => {
+        const fraction = item.count / total;
+        const length = circumference * fraction;
+        segments.push(`<circle class="donut-segment" cx="${centerX}" cy="${centerY}" r="${radius}" stroke="${item.color}" stroke-dasharray="${length} ${circumference - length}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${centerX} ${centerY})"></circle>`);
+
+        const midpoint = startAngle + fraction * Math.PI;
+        const side = Math.cos(midpoint) >= 0 ? "right" : "left";
+        const edgeX = centerX + radius * Math.cos(midpoint);
+        const edgeY = centerY + radius * Math.sin(midpoint);
+        const outerRadius = radius + (small ? 4 : 8);
+        const elbowX = centerX + outerRadius * Math.cos(midpoint);
+        const elbowY = centerY + outerRadius * Math.sin(midpoint);
+        const minY = small ? 18 : 20;
+        const maxY = height - (small ? 20 : 26);
+        const minGap = small ? 29 : 40;
+        let labelY = Math.max(minY, Math.min(maxY, elbowY));
+        for (const previousY of labelPositions[side]) {
+          if (Math.abs(labelY - previousY) < minGap) labelY = Math.min(maxY, previousY + minGap);
+        }
+        labelPositions[side].push(labelY);
+
+        const textX = side === "right" ? width - 4 : 4;
+        const textAnchor = side === "right" ? "end" : "start";
+        const firstLineY = labelY - (small ? 3 : 4);
+        const secondLineDy = small ? 9 : 12;
+        const labelClass = small ? "pillar-mini-arc-label" : "donut-arc-label";
+        const percent = `${fmt.format(item.count / total * 100)}%`;
+        const detail = `${countFmt.format(item.count)} (${percent})`;
+        const textWidth = Math.min(small ? 94 : 150, Math.max(item.name.length * (small ? 4.4 : 6.5), detail.length * (small ? 3.8 : 5.3)));
+        const leaderEndX = side === "right" ? width - 4 - textWidth - 3 : 4 + textWidth + 3;
+        const leader = `<polyline class="donut-leader" points="${edgeX.toFixed(1)},${edgeY.toFixed(1)} ${elbowX.toFixed(1)},${elbowY.toFixed(1)} ${leaderEndX.toFixed(1)},${labelY.toFixed(1)}"></polyline>`;
+        const label = `<text class="${labelClass}" x="${textX}" y="${firstLineY.toFixed(1)}" text-anchor="${textAnchor}"><tspan x="${textX}">${item.name}</tspan><tspan x="${textX}" dy="${secondLineDy}">${detail}</tspan></text>`;
+        labels.push(leader + label);
+        offset += length;
+        startAngle += fraction * Math.PI * 2;
+      });
+
+      const donutClass = small ? "pillar-mini-donut" : "donut";
+      const totalClass = small ? "pillar-mini-total" : "donut-total";
+      const captionClass = small ? "pillar-mini-caption" : "donut-caption";
+      const svg = `<svg class="${donutClass}" viewBox="0 0 ${width} ${height}" role="img" aria-label="Avaliação: ${values.filter(item => item.count > 0).map(item => `${item.name} ${item.count}`).join(", ")}"><circle class="donut-track" cx="${centerX}" cy="${centerY}" r="${radius}"></circle><g>${segments.join("")}</g><g>${labels.join("")}</g><text class="${totalClass}" x="${centerX}" y="${centerY - 1}">${countFmt.format(total)}</text><text class="${captionClass}" x="${centerX}" y="${centerY + 15}">projetos</text></svg>`;
+      if (targetId) document.getElementById(targetId).innerHTML = svg;
+      return svg;
+    }
+
+    function updateDashboard(axis) {
+      const data = dashboardData[axis] || dashboardData.Todos;
+      renderKpis(data);
+      renderGauges(data);
+      if (axis === "Todos") renderStatus(data, "overview-donut");
+      document.getElementById("gauge-title").textContent = axis === "Todos" ? "Realização por ano" : `Realização por ano · ${axis.toLocaleLowerCase("pt-BR")}`;
+    }
+
+    updateDashboard("Todos");
+  </script>
+  <script>
+    const projectDataGzip = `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`;
+    const projectDataPromise = (async () => {
+      const bytes = Uint8Array.from(atob(projectDataGzip.replace(/\s/g, "")), character => character.charCodeAt(0));
+      const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+      return new Response(stream).json();
+    })();
+    const axisOrder = [
+      "DESENVOLVIMENTO ECONÔMICO",
+      "DESENVOLVIMENTO HUMANO E SOCIAL",
+      "DESENVOLVIMENTO URBANO E AMBIENTAL",
+      "GESTÃO E INOVAÇÃO"
+    ];
+    const axisNames = {
+      "DESENVOLVIMENTO ECONÔMICO": "Desenvolvimento Econômico",
+      "DESENVOLVIMENTO HUMANO E SOCIAL": "Desenvolvimento Humano e Social",
+      "DESENVOLVIMENTO URBANO E AMBIENTAL": "Desenvolvimento Urbano e Ambiental",
+      "GESTÃO E INOVAÇÃO": "Gestão e Inovação"
+    };
+    let activeAxis = axisOrder[0];
+
+    function normalizeStatus(value) {
+      if (!value) return "Sem avaliação";
+      if (value.toLocaleLowerCase("pt-BR") === "não iniciado") return "Não iniciado";
+      if (value.toLocaleLowerCase("pt-BR") === "em execução") return "Em execução";
+      if (value.toLocaleLowerCase("pt-BR") === "concluído") return "Concluído";
+      return value;
+    }
+
+    function formatPercent(value) {
+      return value == null ? "—" : `${fmt.format(value * 100)}%`;
+    }
+
+    function attainmentDotMarkup(target, realized) {
+      if (typeof target !== "number" || typeof realized !== "number" || target <= 0) return "";
+      const attainment = realized / target * 100;
+      const color = attainment > 70 ? "#287c68" : attainment > 30 ? "#d3a329" : "#c85c4e";
+      return `<i class="attainment-dot" role="img" aria-label="Atingimento ${fmt.format(attainment)}%" title="Atingimento: ${fmt.format(attainment)}%" style="--attainment-color:${color}"></i>`;
+    }
+
+    function averagePercent(projects, columnIndex) {
+      const values = projects.map(row => row[columnIndex]).filter(value => typeof value === "number" && Number.isFinite(value));
+      return values.length ? values.reduce((sum, value) => sum + value, 0) / values.length * 100 : null;
+    }
+
+    function pillarDonutMarkup(projects, index) {
+      const statuses = ["Em execução", "Concluído", "Não iniciado", "Sem avaliação"];
+      const status = Object.fromEntries(statuses.map(name => [name, projects.filter(row => normalizeStatus(row[3]) === name).length]));
+      return `<div class="pillar-donut-row">${renderStatus({ status }, null, true)}</div>`;
+    }
+
+    function pillarGaugeMarkup(pillar, projects, index) {
+      const years = [
+        { year: 2025, actual: averagePercent(projects, 5) },
+        { year: 2026, actual: averagePercent(projects, 7) },
+        { year: 2027, actual: averagePercent(projects, 9) },
+        { year: 2028, actual: averagePercent(projects, 11) }
+      ];
+      const titleId = `pillar-gauge-${index}`;
+      const gauges = years.map(item => `<div class="pillar-year-item"><span class="pillar-year-label">${item.year}</span>${gaugeVisualMarkup(item, true)}</div>`).join("");
+      return `<article class="pillar-gauge-card" aria-labelledby="${titleId}">
+        <div class="pillar-gauge-head"><strong class="pillar-gauge-name" id="${titleId}">${pillar}</strong><span class="pillar-gauge-count">${countFmt.format(projects.length)} projetos</span></div>
+        ${pillarDonutMarkup(projects, index)}
+        <div class="pillar-year-grid">${gauges}</div>
+        <button class="detail-button" type="button" data-pillar="${pillar}">Ver detalhes</button>
+      </article>`;
+    }
+
+    function renderAxisPage(axis, projects) {
+      const data = dashboardData[axis];
+      const groups = new Map();
+      projects.filter(row => row[1] === axis).forEach(row => {
+        const pillar = row[2];
+        if (!groups.has(pillar)) groups.set(pillar, { projects: [] });
+        const group = groups.get(pillar);
+        group.projects.push(row);
+      });
+      const pillarCards = [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0], "pt-BR")).map(([pillar, group], index) => pillarGaugeMarkup(pillar, group.projects, index)).join("");
+      document.getElementById("axis-view").innerHTML = `
+        <div class="axis-page-heading"><div><p class="eyebrow">Eixo estratégico</p><h2>${axisNames[axis]}</h2><p>${countFmt.format(data.total)} projetos · ${groups.size} pilares</p></div><span class="gauge-chip">Avaliação de dezembro de 2025</span></div>
+        <div class="axis-summary"><div class="axis-summary-item"><span>Projetos</span><strong>${countFmt.format(data.total)}</strong></div><div class="axis-summary-item"><span>Em execução</span><strong>${countFmt.format(data.status["Em execução"])}</strong></div><div class="axis-summary-item"><span>Concluídos</span><strong>${countFmt.format(data.status["Concluído"])}</strong></div><div class="axis-summary-item"><span>Não iniciados</span><strong>${countFmt.format(data.status["Não iniciado"])}</strong></div></div>
+        <article class="panel donut-panel" aria-labelledby="axis-donut-title"><div class="panel-title"><div><h2 id="axis-donut-title">Avaliação das entregas</h2><p>Situação dos projetos deste eixo</p></div></div><div class="donut-layout" id="axis-donut"></div></article>
+        <div class="section-heading"><h2>Realização por ano</h2><p>Percentual realizado em cada ano</p></div><div class="gauge-grid" id="axis-gauges"></div>
+        <div class="section-heading"><h2>Realizado por pilar · 2025–2028</h2><p>0–30% vermelho · 30–70% amarelo · 70–100% verde</p></div><div class="pillar-gauge-grid">${pillarCards}</div>`;
+      renderStatus(data, "axis-donut");
+      document.getElementById("axis-gauges").innerHTML = data.years.map(gaugeMarkup).join("");
+      document.querySelectorAll("#axis-view [data-pillar]").forEach(button => button.addEventListener("click", () => openPillarDetail(axis, button.dataset.pillar, projects)));
+    }
+
+    function openPillarDetail(axis, pillar, projects) {
+      const rows = projects.filter(row => row[1] === axis && row[2] === pillar).sort((a, b) => a[0].localeCompare(b[0], "pt-BR"));
+      const statusOptions = ["Todos", "Em execução", "Concluído", "Não iniciado", "Sem avaliação"];
+      const yearColumns = [[4, 5], [6, 7], [8, 9], [10, 11]];
+      document.getElementById("detail-view").innerHTML = `<div class="axis-page-heading"><div><p class="eyebrow">${axisNames[axis]}</p><h2>${pillar}</h2><p>${countFmt.format(rows.length)} projetos · Metas e realizações por ano</p></div><button class="back-button" id="back-to-axis" type="button">Voltar ao eixo</button></div><div class="detail-actions"><label class="sr-only" for="project-search">Buscar projeto</label><input id="project-search" type="search" placeholder="Buscar projeto..."><label class="sr-only" for="status-filter">Filtrar por avaliação</label><select id="status-filter">${statusOptions.map(item => `<option>${item}</option>`).join("")}</select><span class="table-count" id="project-count"></span></div><div class="table-scroll"><table class="project-table"><thead><tr><th rowspan="2">Projeto</th><th rowspan="2">Avaliação</th>${yearColumns.map((_, index) => `<th colspan="2">Ano ${index + 1} · ${2025 + index}</th>`).join("")}</tr><tr>${yearColumns.map(() => "<th>Meta</th><th>Realizado</th>").join("")}</tr></thead><tbody id="project-table-body"></tbody></table></div>`;
+      const renderTable = () => {
+        const query = document.getElementById("project-search").value.trim().toLocaleLowerCase("pt-BR");
+        const selectedStatus = document.getElementById("status-filter").value;
+        const filtered = rows.filter(row => row[0].toLocaleLowerCase("pt-BR").includes(query) && (selectedStatus === "Todos" || normalizeStatus(row[3]) === selectedStatus));
+        document.getElementById("project-count").textContent = `${countFmt.format(filtered.length)} de ${countFmt.format(rows.length)} projetos`;
+        document.getElementById("project-table-body").innerHTML = filtered.length ? filtered.map(row => `<tr><td class="project-name">${row[0]}</td><td class="project-status">${normalizeStatus(row[3])}</td>${yearColumns.map(([targetIndex, actualIndex]) => `<td class="num">${formatPercent(row[targetIndex])}</td><td class="num">${attainmentDotMarkup(row[targetIndex], row[actualIndex])}${formatPercent(row[actualIndex])}</td>`).join("")}</tr>`).join("") : `<tr><td class="empty-state" colspan="10">Nenhum projeto encontrado.</td></tr>`;
+      };
+      document.getElementById("project-search").addEventListener("input", renderTable);
+      document.getElementById("status-filter").addEventListener("change", renderTable);
+      document.getElementById("back-to-axis").addEventListener("click", () => showAxis(axis));
+      renderTable();
+      document.getElementById("overview-view").hidden = true;
+      document.getElementById("axis-view").hidden = true;
+      document.getElementById("detail-view").hidden = false;
+      document.getElementById("detail-view").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function showAxis(axis) {
+      activeAxis = axis;
+      const projects = await projectDataPromise;
+      updateDashboard(axis);
+      renderAxisPage(axis, projects);
+      document.getElementById("overview-view").hidden = true;
+      document.getElementById("axis-view").hidden = false;
+      document.getElementById("detail-view").hidden = true;
+      document.querySelectorAll(".primary-tab").forEach(tab => tab.setAttribute("aria-selected", String(tab.dataset.axis === axis)));
+      document.getElementById("axis-view").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll(".primary-tab").forEach(tab => tab.addEventListener("click", async () => {
+      if (tab.dataset.view === "overview") {
+        document.getElementById("overview-view").hidden = false;
+        document.getElementById("axis-view").hidden = true;
+        document.getElementById("detail-view").hidden = true;
+        document.querySelectorAll(".primary-tab").forEach(item => item.setAttribute("aria-selected", String(item === tab)));
+        updateDashboard("Todos");
+        document.getElementById("overview-view").scrollIntoView({ behavior: "smooth", block: "start" });
+      } else {
+        await showAxis(tab.dataset.axis);
+      }
+    }));
+  </script>
+</body>
+</html>
